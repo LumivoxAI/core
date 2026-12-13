@@ -18,7 +18,7 @@ class LogMode(StrEnum):
 
 
 class Logger(Protocol):
-    """The bound logger contract accepted by LogicLab libraries."""
+    """The bound logger contract accepted by Lumivox libraries."""
 
     def bind(self, **new_values: Any) -> Self: ...
 
@@ -72,6 +72,7 @@ class LoggingConfig:
     redacted_keys: frozenset[str] = frozenset(
         {"api_key", "authorization", "cookie", "password", "secret", "set_cookie", "token", "x_api_key"}
     )
+    local_queue_timeout: float = 0.0
 
 
 def configure_logging(config: LoggingConfig) -> None:
